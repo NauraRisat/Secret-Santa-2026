@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BFG Secret Santa 2026</title>
+  <link rel="icon" type="image/png" href="assets/Sougo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="page-wrapper">
+    <!-- Top Header -->
+    <header class="site-header">
+      <h1 class="game-title">Okita Sougo Snake Game</h1>
+    </header>
+
+    <!-- HUD Strip -->
+    <section class="hud-bar" aria-label="Game stats and controls">
+      <div class="hud-card">
+        <img src="assets/Senbei.png" alt="" class="hud-icon pixel-art" />
+        <div class="hud-text">
+          <span class="hud-label">SENBEI</span>
+          <span id="scoreDisplay" class="hud-value">0</span>
+        </div>
+      </div>
+
+      <div class="hud-card">
+        <span class="hud-star" aria-hidden="true">★</span>
+        <div class="hud-text">
+          <span class="hud-label">BEST</span>
+          <span id="bestDisplay" class="hud-value">0</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="pauseBtn" class="icon-btn" type="button" title="Pause / Resume (Space)"
+          aria-label="Pause or Resume">
+          <span id="pauseIcon" class="hud-symbol pause-symbol" aria-hidden="true">❚❚</span>
+        </button>
+        <button id="noteBtn" class="icon-btn note-btn" type="button" title="Open Secret Santa Note"
+          aria-label="Open Secret Santa Note">
+          <span class="hud-symbol envelope-symbol" aria-hidden="true">✉</span>
+          <span id="noteBadge" class="note-dot hidden" aria-hidden="true">!</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Picnic Basket -->
+    <section class="picnic-basket-unit" aria-label="Picnic basket game board">
+      <div class="basket-rim">
+        <div class="basket-liner">
+          <div class="canvas-stage">
+            <canvas id="gameCanvas" width="480" height="480" aria-label="Okita Sougo Snake Game"></canvas>
+
+            <!-- Start Screen -->
+            <div id="startOverlay" class="overlay visible">
+              <div class="overlay-card">
+                <div class="hero-sprites">
+                  <img src="assets/Sougo.png" alt="Sougo Okita pixel sprite" class="hero-sougo pixel-art" />
+                  <span class="hero-plus">×</span>
+                  <img src="assets/Senbei.png" alt="Spicy senbei pixel sprite" class="hero-senbei pixel-art" />
+                </div>
+                <h2 class="overlay-title">Eat the Senbei!</h2>
+                <p id="startGreeting" class="overlay-desc">
+                  Eat as many as you can without bumping into the walls or your tail!
+                </p>
+
+                <button id="startBtn" type="button" class="primary-btn">
+                  <span class="btn-symbol" aria-hidden="true">▶</span>
+                  <span>START</span>
+                </button>
+                <p class="controls-hint">Use Arrow keys / WASD or Swipe on mobile</p>
+              </div>
+            </div>
+
+            <!-- Pause Overlay -->
+            <div id="pauseOverlay" class="overlay">
+              <div class="overlay-card compact">
+                <h2 class="overlay-title">Paused</h2>
+                <p class="overlay-desc">Seems like Sougo is taking a break</p>
+                <div class="overlay-btn-row">
+                  <button id="resumeBtn" type="button" class="primary-btn">
+                    <span class="btn-symbol" aria-hidden="true">▶</span>
+                    <span>RESUME</span>
+                  </button>
+                  <div class="secondary-btn-row">
+                    <button id="restartFromPauseBtn" type="button" class="secondary-btn">
+                      <span>RESTART</span>
+                    </button>
+                    <button id="menuFromPauseBtn" type="button" class="secondary-btn">
+                      <span>MENU</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Game Over Overlay -->
+            <div id="gameOverOverlay" class="overlay">
+              <div class="overlay-card">
+                <img src="assets/Sougo.png" alt="Sougo Okita" class="gameover-sougo pixel-art" />
+                <h2 class="overlay-title">Ouch!</h2>
+                <p id="gameOverMsg" class="overlay-desc">Sougo bumped into the picnic basket!</p>
+
+                <div class="score-summary">
+                  <div class="summary-item">
+                    <span class="summary-label">ATE</span>
+                    <span id="finalScore" class="summary-num">0</span>
+                  </div>
+                  <div class="summary-divider"></div>
+                  <div class="summary-item">
+                    <span class="summary-label">BEST</span>
+                    <span id="finalBest" class="summary-num">0</span>
+                  </div>
+                </div>
+
+                <div class="overlay-btn-row">
+                  <button id="playAgainBtn" type="button" class="primary-btn">
+                    <span class="btn-symbol" aria-hidden="true">▶</span>
+                    <span>PLAY AGAIN</span>
+                  </button>
+                  <div class="secondary-btn-row">
+                    <button id="menuFromGameOverBtn" type="button" class="secondary-btn">
+                      <span>MENU</span>
+                    </button>
+                    <button id="openNoteGameOverBtn" type="button" class="secondary-btn">
+                      <span class="btn-symbol env-btn-symbol" aria-hidden="true">✉</span>
+                      <span>NOTE</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Milestone Toast -->
+            <div id="milestoneToast" class="milestone-toast hidden" role="status" aria-live="polite">
+              <span id="milestoneToastText">Secret Santa note unlocked!</span>
+              <button id="toastOpenNoteBtn" type="button" class="toast-btn">OPEN</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Secret Santa Gift Note Modal -->
+  <div id="noteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+    <div class="note-card">
+      <button id="closeNoteBtn" type="button" class="note-close" aria-label="Close note">✕</button>
+      <div class="note-header">
+        <img src="assets/Sougo.png" alt="Sougo Okita" class="note-avatar pixel-art" />
+        <div>
+          <p class="note-kicker">SECRET SANTA 2026</p>
+          <h2 id="noteTitle" class="note-title">X</h2>
+        </div>
+      </div>
+      <div id="noteBody" class="note-body"></div>
+      <p id="noteSignoff" class="note-signoff">X</p>
+      <button id="noteBackBtn" type="button" class="primary-btn full-width">BACK</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+
+</html>
